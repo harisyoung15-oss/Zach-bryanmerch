@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zach Bryan Merch | Official Clothing Store</title>
+<meta name="description" content="Discover zach bryan style, and shop Zach Bryan Merch today. Also find hoodies, tees, and more, so fans enjoy quality, comfort, and fast shipping.">
+<style>
+  :root{
+    --ink:#1a1a1a;
+    --bg:#ffffff;
+    --soft:#f4f2ee;
+    --line:#e6e2da;
+    --accent:#8a5a2b;      /* rustic brown */
+    --accent-dark:#5c3c1c;
+    --sale:#b23b3b;
+    --muted:#777;
+    --wrap:1200px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+  h2,h3,h4{line-height:1.15}
+
+  /* marquee announcement */
+  .anno{background:var(--ink);color:#fff;overflow:hidden;white-space:nowrap;font-size:.8rem;letter-spacing:1px}
+  .anno .track{display:inline-block;padding:9px 0;animation:scroll 22s linear infinite}
+  .anno span{margin:0 26px;text-transform:uppercase}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* top bar */
+  .topbar{background:var(--soft);border-bottom:1px solid var(--line);font-size:.82rem}
+  .topbar .wrap{display:flex;justify-content:flex-end;gap:22px;height:40px;align-items:center}
+  .topbar a:hover{color:var(--accent)}
+
+  /* header */
+  header{border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:60}
+  .hrow{display:flex;align-items:center;justify-content:space-between;height:82px;gap:20px}
+  .logo{font-weight:800;font-size:1.5rem;letter-spacing:-1px}
+  .logo b{color:var(--accent)}
+  .hactions{display:flex;align-items:center;gap:20px;font-size:.9rem}
+  .hactions .cart{font-weight:600}
+  .burger{display:none;font-size:1.6rem;background:none;border:none;cursor:pointer}
+
+  /* main nav */
+  nav.main{border-bottom:1px solid var(--line);background:#fff}
+  nav.main ul{list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:30px;height:52px;align-items:center;font-size:.9rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+  nav.main a{padding:6px 0;position:relative}
+  nav.main a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--accent);transition:width .25s}
+  nav.main a:hover::after{width:100%}
+
+  /* hero */
+  .hero{background:linear-gradient(120deg,#241d16,#3a2c1e);color:#fff;text-align:center;padding:90px 20px}
+  .hero h1{font-size:clamp(2.2rem,5vw,3.6rem);letter-spacing:-1px;margin-bottom:14px}
+  .hero p{color:#d8cdbf;max-width:520px;margin:0 auto 26px}
+  .btn{display:inline-block;background:var(--accent);color:#fff;padding:14px 34px;border-radius:4px;font-weight:700;text-transform:uppercase;letter-spacing:1px;font-size:.85rem;transition:background .2s,transform .2s}
+  .btn:hover{background:#fff;color:var(--ink);transform:translateY(-2px)}
+
+  /* value marquee strip */
+  .vstrip{background:var(--accent);color:#fff;overflow:hidden;white-space:nowrap}
+  .vstrip .track{display:inline-block;padding:12px 0;animation:scroll 20s linear infinite;font-weight:600;letter-spacing:1px;text-transform:uppercase;font-size:.85rem}
+  .vstrip span{margin:0 22px}
+
+  /* section shell */
+  .sec{padding:60px 0}
+  .sec-head{text-align:center;margin-bottom:36px}
+  .sec-head h2{font-size:1.9rem;text-transform:uppercase;letter-spacing:1px}
+  .sec-head .line{width:60px;height:3px;background:var(--accent);margin:14px auto 0}
+  .rowhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;border-bottom:2px solid var(--ink);padding-bottom:10px}
+  .rowhead h3{text-transform:uppercase;letter-spacing:1px;font-size:1.3rem}
+  .rowhead a{color:var(--accent);font-weight:700;font-size:.85rem;text-transform:uppercase}
+
+  /* category showcase */
+  .cats{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+  .cat{position:relative;border-radius:8px;overflow:hidden;aspect-ratio:3/4;background:var(--soft);display:flex;align-items:flex-end;justify-content:center}
+  .cat .ph{position:absolute;inset:0;background:linear-gradient(160deg,#e9e3d8,#cfc4b3);display:flex;align-items:center;justify-content:center;color:#9a8d78;font-size:.8rem}
+  .cat h3{position:relative;z-index:2;background:rgba(0,0,0,.72);color:#fff;width:100%;text-align:center;padding:12px 8px;font-size:.9rem;text-transform:uppercase;letter-spacing:.4px}
+  .cat:hover .ph{filter:brightness(.9)}
+
+  /* product grid */
+  .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+  .card{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;transition:box-shadow .25s,transform .25s;display:flex;flex-direction:column}
+  .card:hover{box-shadow:0 12px 26px rgba(0,0,0,.09);transform:translateY(-4px)}
+  .card .ph{aspect-ratio:1/1;background:linear-gradient(160deg,#eee7db,#d8ccb9);display:flex;align-items:center;justify-content:center;color:#a2957f;font-size:.72rem;text-align:center;padding:10px;position:relative}
+  .badge{position:absolute;top:10px;left:10px;background:var(--sale);color:#fff;font-size:.7rem;font-weight:800;padding:4px 8px;border-radius:3px}
+  .card .body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .card h4{font-size:.92rem;font-weight:600;line-height:1.35;min-height:2.5em}
+  .prices{display:flex;gap:8px;align-items:baseline}
+  .prices .old{color:var(--muted);text-decoration:line-through;font-size:.85rem}
+  .prices .new{color:var(--sale);font-weight:800}
+  .card .opt{margin-top:auto;text-align:center;border:1.5px solid var(--ink);border-radius:4px;padding:9px;font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;transition:.2s}
+  .card .opt:hover{background:var(--ink);color:#fff}
+  .loadmore{text-align:center;margin-top:30px}
+  .loadmore button{background:none;border:1.5px solid var(--ink);padding:12px 34px;font-weight:700;text-transform:uppercase;letter-spacing:1px;font-size:.8rem;cursor:pointer;border-radius:4px}
+  .loadmore button:hover{background:var(--ink);color:#fff}
+
+  /* promo split banners */
+  .promos{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .promo{border-radius:10px;min-height:230px;background:linear-gradient(135deg,#2c2118,#4a3826);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:40px;gap:12px}
+  .promo:nth-child(2){background:linear-gradient(135deg,#3a2c1e,#6b4f30)}
+  .promo h3{font-size:1.6rem;text-transform:uppercase;letter-spacing:1px}
+  .promo .btn{background:#fff;color:var(--ink)}
+  .promo .btn:hover{background:var(--accent);color:#fff}
+
+  /* why choose */
+  .why{background:var(--soft)}
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .why .item{background:#fff;border:1px solid var(--line);border-radius:10px;padding:28px;text-align:center}
+  .why .item .ic{width:52px;height:52px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:1.4rem;font-weight:800}
+  .why .item h4{font-size:1.05rem;margin-bottom:8px;text-transform:uppercase;letter-spacing:.4px}
+  .why .item p{color:var(--muted);font-size:.9rem}
+
+  /* showcase image strip */
+  .showcase{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+  .showcase .ph{aspect-ratio:1/1;background:linear-gradient(160deg,#e9e3d8,#cfc4b3);border-radius:6px;display:flex;align-items:center;justify-content:center;color:#9a8d78;font-size:.7rem}
+
+  /* SEO text block */
+  .seo{padding:60px 0;border-top:1px solid var(--line)}
+  .seo h1{font-size:1.8rem;margin-bottom:18px}
+  .seo h2{font-size:1.4rem;margin:28px 0 12px}
+  .seo p{color:#444;margin-bottom:14px}
+  .seo .catlist{display:grid;gap:12px;margin:14px 0}
+  .seo .catlist a{font-weight:700;color:var(--accent)}
+  .faq details{border-bottom:1px solid var(--line);padding:14px 0}
+  .faq summary{cursor:pointer;font-weight:700;list-style:none}
+  .faq summary::marker{display:none}
+  .faq p{margin-top:8px;color:#444}
+
+  /* footer */
+  footer{background:var(--ink);color:#cfc8bd;padding:56px 0 26px;margin-top:20px}
+  .fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:34px;margin-bottom:36px}
+  .fgrid h5{color:#fff;text-transform:uppercase;letter-spacing:1px;font-size:.82rem;margin-bottom:16px}
+  .fgrid ul{list-style:none}
+  .fgrid li{margin-bottom:9px;font-size:.9rem}
+  .fgrid a:hover{color:var(--accent)}
+  .fabout p{font-size:.9rem;margin:10px 0}
+  .fbottom{border-top:1px solid #333;padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.82rem;color:#999}
+
+  /* responsive */
+  @media(max-width:1000px){
+    .cats{grid-template-columns:repeat(3,1fr)}
+    .grid{grid-template-columns:repeat(3,1fr)}
+    .showcase{grid-template-columns:repeat(3,1fr)}
+    .fgrid{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:640px){
+    nav.main{display:none}
+    .burger{display:block}
+    .cats{grid-template-columns:repeat(2,1fr)}
+    .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+    .promos{grid-template-columns:1fr}
+    .why-grid{grid-template-columns:1fr}
+    .showcase{grid-template-columns:repeat(2,1fr)}
+    .fgrid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- Announcement marquee -->
+<div class="anno"><div class="track">
+  <span>Redefined for Every Wear | Men's Meta Collection</span><span>✦</span>
+  <span>Redefined for Every Wear | Men's Meta Collection</span><span>✦</span>
+  <span>Redefined for Every Wear | Men's Meta Collection</span><span>✦</span>
+  <span>Redefined for Every Wear | Men's Meta Collection</span><span>✦</span>
+</div></div>
+
+<!-- Top bar -->
+<div class="topbar"><div class="wrap">
+  <a href="https://zachbryanmerchs.com/blog/">Blog</a>
+  <a href="https://zachbryanmerchs.com/contact-us/">Contact Us</a>
+  <a href="https://zachbryanmerchs.com/tracking-order/">Tracking Order</a>
+</div></div>
+
+<!-- Header -->
+<header><div class="wrap hrow">
+  <a href="https://zachbryanmerchs.com/" class="logo">ZACH BRYAN <b>MERCH</b></a>
+  <div class="hactions">
+    <a href="#" class="search">Search</a>
+    <a href="https://zachbryanmerchs.com/tracking-order/">Tracking Order</a>
+    <a href="https://zachbryanmerchs.com/cart/" class="cart">0 items $0.00</a>
+    <button class="burger" aria-label="Menu">&#9776;</button>
+  </div>
+</div></header>
+
+<!-- Main nav -->
+<nav class="main"><ul>
+  <li><a href="https://zachbryanmerchs.com/">Home</a></li>
+  <li><a href="https://zachbryanmerchs.com/shop/">Shop</a></li>
+  <li><a href="https://zachbryanmerchs.com/product-category/new-arrivals/">New Arrivals</a></li>
+  <li><a href="https://zachbryanmerchs.com/product-category/zach-bryan-merch-hats/">Hats</a></li>
+  <li><a href="https://zachbryanmerchs.com/product-category/zach-bryan-merch-hoodies/">Hoodies</a></li>
+  <li><a href="https://zachbryanmerchs.com/product-category/zach-bryan-merch-t-shirts/">T-Shirts</a></li>
+  <li><a href="https://zachbryanmerchs.com/product-category/zach-bryan-merch-limited-rattlesnake/">Limited Rattlesnake</a></li>
+  <li><a href="https://zachbryanmerchs.com/product-category/zach-bryan-merch-michigan-show/">Michigan Show</a></li>
+  <li><a href="https://zachbryanmerchs.com/product-category/zach-bryan-merch-sweatshirts/">Sweatshirts</a></li>
+  <li><a href="https://zachbryanmerchs.com/product-category/zach-bryan-tour-merch/">Zach Bryan Tour Merch</a></li>
+</ul></nav>
+
+<!-- Hero -->
+<section class="hero">
+  <h1>Zach Bryan Merch</h1>
+  <p>Hoodies, tees, sweatshirts and hats tied to real lyrics, album covers and tour moments. Made for true fans.</p>
+  <a href="https://zachbryanmerchs.com/shop/" class="btn">Shop Now</a>
+</section>
+
+<!-- Value marquee -->
+<div class="vstrip"><div class="track">
+  <span>✦ Oversized Fits</span><span>✦ Limited Drops</span><span>✦ T-Shirts</span><span>✦ Hoodies</span><span>✦ Sweatshirts</span>
+  <span>✦ Oversized Fits</span><span>✦ Limited Drops</span><span>✦ T-Shirts</span><span>✦ Hoodies</span><span>✦ Sweatshirts</span>
+</div></div>
+
+<!-- Category showcase -->
+<section class="sec"><div class="wrap">
+  <div class="sec-head"><h2>Shop By Category</h2><div class="line"></div></div>
+  <div class="cats">
+    <a class="cat" href="https://zachbryanmerchs.com/product-category/zach-bryan-merch-t-shirts/"><div class="ph">T-Shirts image</div><h3>Zach Bryan T-Shirts</h3></a>
+    <a class="cat" href="https://zachbryanmerchs.com/product-category/zach-bryan-merch-sweatshirts/"><div class="ph">Sweatshirts image</div><h3>Zach Bryan Sweatshirts</h3></a>
+    <a class="cat" href="https://zachbryanmerchs.com/product-category/zach-bryan-merch-michigan-show/"><div class="ph">Michigan Show image</div><h3>Michigan Show</h3></a>
+    <a class="cat" href="https://zachbryanmerchs.com/product-category/zach-bryan-merch-hoodies/"><div class="ph">Hoodies image</div><h3>Zach Bryan Hoodies</h3></a>
+    <a class="cat" href="https://zachbryanmerchs.com/product-category/zach-bryan-merch-hats/"><div class="ph">Hats image</div><h3>Zach Bryan Hats</h3></a>
+  </div>
+</div></section>
+
+<!-- T-SHIRTS row -->
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="rowhead"><h3>T-Shirts</h3><a href="https://zachbryanmerchs.com/t-shirts/">View All</a></div>
+  <div class="grid" data-list="tshirts"></div>
+  <div class="loadmore"><button>Load more products</button></div>
+</div></section>
+
+<!-- SWEATSHIRTS row -->
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="rowhead"><h3>Sweatshirts</h3><a href="https://zachbryanmerchs.com/sweatshirts/">View All</a></div>
+  <div class="grid" data-list="sweatshirts"></div>
+  <div class="loadmore"><button>Load more products</button></div>
+</div></section>
+
+<!-- Promo split banners -->
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="promos">
+    <div class="promo"><h3>Zach Bryan T-Shirts</h3><p>Soft cotton tees with bold lyric prints and tour graphics.</p><a class="btn" href="https://zachbryanmerchs.com/t-shirts/">Shop Now</a></div>
+    <div class="promo"><h3>Zach Bryan Hoodies</h3><p>Heavy fabric pullovers made for cold mornings and long drives.</p><a class="btn" href="https://zachbryanmerchs.com/hoodies/">Shop Now</a></div>
+  </div>
+</div></section>
+
+<!-- HOODIES row -->
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="rowhead"><h3>Hoodies</h3><a href="https://zachbryanmerchs.com/hoodies/">View All</a></div>
+  <div class="grid" data-list="hoodies"></div>
+  <div class="loadmore"><button>Load more products</button></div>
+</div></section>
+
+<!-- Why choose -->
+<section class="sec why"><div class="wrap">
+  <div class="sec-head"><h2>Why Choose Zach Bryan Merch</h2><div class="line"></div></div>
+  <div class="why-grid">
+    <div class="item"><div class="ic">★</div><h4>Premium Streetwear Quality</h4><p>Crafted with high-quality fabric designed for comfort, durability, and everyday wear.</p></div>
+    <div class="item"><div class="ic">✈</div><h4>Fast Worldwide Shipping</h4><p>Quick and secure delivery with full tracking updates on every order.</p></div>
+    <div class="item"><div class="ic">✓</div><h4>Official Fan Inspired Designs</h4><p>Unique designs inspired by Zach Bryan's music and lifestyle aesthetic.</p></div>
+    <div class="item"><div class="ic">🔒</div><h4>Secure Checkout</h4><p>100% safe payment system with encrypted checkout protection.</p></div>
+    <div class="item"><div class="ic">◆</div><h4>Limited Edition Drops</h4><p>Exclusive merch drops available for a limited time only.</p></div>
+    <div class="item"><div class="ic">💬</div><h4>24/7 Support</h4><p>Always here to help you with orders, tracking, and inquiries.</p></div>
+  </div>
+</div></section>
+
+<!-- HATS row -->
+<section class="sec"><div class="wrap">
+  <div class="rowhead"><h3>Hats</h3><a href="https://zachbryanmerchs.com/hats/">View All</a></div>
+  <div class="grid" data-list="hats"></div>
+  <div class="loadmore"><button>Load more products</button></div>
+</div></section>
+
+<!-- TRENDING row -->
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="rowhead"><h3>Trending Products</h3><a href="https://zachbryanmerchs.com/shop/">View All</a></div>
+  <div class="grid" data-list="trending"></div>
+</div></section>
+
+<!-- NEW ARRIVALS row -->
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="rowhead"><h3>New Arrivals</h3><a href="https://zachbryanmerchs.com/new-arrivals/">View All</a></div>
+  <div class="grid" data-list="newarrivals"></div>
+  <div class="loadmore"><button>Load more products</button></div>
+</div></section>
+
+<!-- Collection showcase image strip -->
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><h2>Collection Showcase</h2><div class="line"></div></div>
+  <div class="showcase">
+    <div class="ph">Showcase 1</div><div class="ph">Showcase 2</div><div class="ph">Showcase 3</div>
+    <div class="ph">Showcase 4</div><div class="ph">Showcase 5</div><div class="ph">Showcase 6</div>
+  </div>
+</div></section>
+
+<!-- SEO text + FAQ -->
+<section class="seo"><div class="wrap">
+  <h1>Zach Bryan Merch Hoodies, T-Shirts, Sweatshirts &amp; Hats</h1>
+  <p>Big Zach Bryan fan? Same here. We put this store together for people who want shirts and hoodies that actually feel like the songs, not random prints with his name slapped on. From the American Heartbreak days right through the Quittin' Time Tour, every piece in our lineup ties back to a real lyric, album cover or tour moment fans remember. Shipping moves fast. Returns run a full 30 days. Checkout stays secure.</p>
+
+  <h2>Shop Zach Bryan Merch by Category</h2>
+  <div class="catlist">
+    <div><a href="https://zachbryanmerchs.com/hoodies/">Zach Bryan Hoodies</a> — Pullovers in black, grey and pink. Heavy fabric, sharp prints, made for cold mornings and long drives.</div>
+    <div><a href="https://zachbryanmerchs.com/t-shirts/">Zach Bryan T-Shirts</a> — Soft cotton tees with bold lyric prints and tour graphics. Easy to layer, easy to throw on.</div>
+    <div><a href="https://zachbryanmerchs.com/sweatshirts/">Zach Bryan Sweatshirts</a> — Crewnecks and long sleeves. The sweet spot between a hoodie and a tee.</div>
+    <div><a href="https://zachbryanmerchs.com/hats/">Zach Bryan Hats</a> — Trucker caps, snapbacks and dad hats with fan-favorite phrases.</div>
+  </div>
+
+  <h2>Why Fans Pick Our Zach Bryan Store</h2>
+  <p><b>Real fabric</b> — Heavyweight cotton blends that hold up wash after wash. <b>Sharp prints</b> — Designs that match the actual album art and tour visuals. <b>Fair pricing</b> — Most pieces run up to 55% off retail. US orders over $200 ship free, and support answers questions around the clock.</p>
+
+  <h2>Zach Bryan Merch FAQs</h2>
+  <div class="faq">
+    <details><summary>What kind of Zach Bryan merch do you sell?</summary><p>Hoodies, tees, sweatshirts, hats and tour-only pieces tied to his albums and live shows.</p></details>
+    <details><summary>Do you ship internationally?</summary><p>Yes. Free US shipping kicks in once you cross $200. International rates show at checkout based on your location.</p></details>
+    <details><summary>How long does delivery take?</summary><p>Inside the US, about 5 to 7 business days. International orders usually land in 10 to 14 days.</p></details>
+    <details><summary>What's your return policy?</summary><p>Anything unworn can come back within 30 days for an exchange or full refund.</p></details>
+    <details><summary>Do the sizes run true?</summary><p>Most do, but every product page has its own size chart. Worth a quick glance before you order.</p></details>
+  </div>
+</div></section>
+
+<!-- Footer -->
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div class="fabout">
+      <div class="logo" style="color:#fff">ZACH BRYAN <b>MERCH</b></div>
+      <p>Official Zach Bryan merch made for true fans. Tour inspired designs with premium comfort and quality.</p>
+      <p>168 9th Ave, New York, NY 10011, United States</p>
+      <p>+1 (636) 781-2078</p>
+    </div>
+    <div>
+      <h5>Collection</h5>
+      <ul>
+        <li><a href="https://zachbryanmerchs.com/product-category/zach-bryan-merch-t-shirts/">Zach Bryan Merch T-Shirts</a></li>
+        <li><a href="https://zachbryanmerchs.com/product-category/zach-bryan-merch-hoodies/">Zach Bryan Merch Hoodies</a></li>
+        <li><a href="https://zachbryanmerchs.com/product-category/zach-bryan-merch-sweatshirts/">Zach Bryan Merch Sweatshirts</a></li>
+        <li><a href="https://zachbryanmerchs.com/product-category/zach-bryan-merch-hats/">Zach Bryan Merch Hats</a></li>
+        <li><a href="https://zachbryanmerchs.com/product-category/zach-bryan-merch-michigan-show/">Zach Bryan Merch Michigan Show</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Useful Links</h5>
+      <ul>
+        <li><a href="https://zachbryanmerchs.com/about-us/">About Zach Bryan Merch</a></li>
+        <li><a href="https://zachbryanmerchs.com/blog/">Blog</a></li>
+        <li><a href="https://zachbryanmerchs.com/faqs/">FAQs</a></li>
+        <li><a href="https://zachbryanmerchs.com/contact-us/">Contact Us</a></li>
+        <li><a href="https://zachbryanmerchs.com/tracking-order/">Tracking Order</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Policies</h5>
+      <ul>
+        <li><a href="https://zachbryanmerchs.com/privacy-policy/">Privacy Policy</a></li>
+        <li><a href="https://zachbryanmerchs.com/shipping-policy/">Shipping Policy</a></li>
+        <li><a href="https://zachbryanmerchs.com/exchange-policy/">Exchange Policy</a></li>
+        <li><a href="https://zachbryanmerchs.com/refund-return-policy/">Refund &amp; Return Policy</a></li>
+        <li><a href="https://zachbryanmerchs.com/terms-conditions/">Terms &amp; Conditions</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fbottom">
+    <span>© 2025 Zach Bryan Merchs. All rights reserved.</span>
+    <span>Visa · Mastercard · Amex · PayPal</span>
+  </div>
+</div></footer>
+
+<script>
+/* Product data pulled from the live site (titles + prices). Add an "img" URL to each
+   to show the real photo, e.g. img:"https://zachbryanmerchs.com/wp-content/uploads/.../file.jpg" */
+const DATA = {
+  tshirts:[
+    {t:"Zach Bryan American Black Tee with Lightning Guitar Graphic",o:"140.00",n:"79.99",d:"43"},
+    {t:"Zach Bryan American Heartbreak Black T-Shirt 2024",o:"140.00",n:"79.99",d:"43"},
+    {t:"Zach Bryan American Heartbreak Grey T-Shirt",o:"140.00",n:"79.99",d:"43"},
+    {t:"Zach Bryan American Heartbreak Summer Tan T-Shirt 2022",o:"140.00",n:"79.99",d:"43"},
+    {t:"Zach Bryan Bad News ICE Grey Tee",o:"140.00",n:"79.99",d:"43"},
+    {t:"Zach Bryan Bar Scene Album Tee Black",o:"140.00",n:"79.99",d:"43"},
+    {t:"Zach Bryan Bar Scene Rust Album Tee Great American Bar Scene",o:"140.00",n:"79.99",d:"43"},
+    {t:"Zach Bryan Big House White Tee Michigan Show Collection",o:"140.00",n:"79.99",d:"43"},
+    {t:"Zach Bryan Black Cowboy Classic Tee Western Graphic",o:"140.00",n:"79.99",d:"43"},
+    {t:"Zach Bryan Black Guitar Tee New Script 2024",o:"140.00",n:"79.99",d:"43"},
+  ],
+  sweatshirts:[
+    {t:"Zach Bryan American Heartbreak Long Sleeve Sweatshirt White",o:"180.00",n:"89.99",d:"50"},
+    {t:"Zach Bryan Bar Scene Crewneck Sweatshirt",o:"180.00",n:"89.99",d:"50"},
+    {t:"Zach Bryan Black Quittin' Time Tour 2024 Crewneck Sweatshirt",o:"180.00",n:"89.99",d:"50"},
+    {t:"Zach Bryan Burn Burn Burn Black Crewneck Sweatshirt",o:"180.00",n:"89.99",d:"50"},
+    {t:"Zach Bryan Burn Burn Burn Tour 2024 Sweatshirt",o:"180.00",n:"89.99",d:"50"},
+    {t:"Zach Bryan Burn Burn Burn Tour Black Crewneck Sweatshirt",o:"180.00",n:"89.99",d:"50"},
+    {t:"Zach Bryan Burn Burn Burn Tour Eagle Crossed Guitars White Sweatshirt",o:"180.00",n:"89.99",d:"50"},
+    {t:"Zach Bryan Burn Burn Burn Tour Grey Crewneck Sweatshirt",o:"180.00",n:"89.99",d:"50"},
+    {t:"Zach Bryan Fear and Fridays Lyric Quittin Time Tour Ash Grey Sweatshirt",o:"180.00",n:"89.99",d:"50"},
+    {t:"Zach Bryan Heading South Black Sweatshirt",o:"180.00",n:"89.99",d:"50"},
+  ],
+  hoodies:[
+    {t:"Zach Bryan All Songs Word Cloud Bull Skull Grey Sweatshirt",o:"166.00",n:"75.00",d:"55"},
+    {t:"Zach Bryan American Black Tee with Lightning Guitar Graphic",o:"140.00",n:"79.99",d:"43"},
+    {t:"Zach Bryan American Heartbreak Beach Vibes Only Grey Hoodie",o:"150.00",n:"99.99",d:"33"},
+    {t:"Zach Bryan American Heartbreak Beach Vibes Only White Hoodie",o:"150.00",n:"99.99",d:"33"},
+    {t:"Zach Bryan American Heartbreak Black Casual Hoodie",o:"150.00",n:"99.99",d:"33"},
+    {t:"Zach Bryan American Heartbreak Black Hoodie",o:"150.00",n:"99.99",d:"33"},
+    {t:"Zach Bryan American Heartbreak Black Pullover Hoodie",o:"150.00",n:"99.99",d:"33"},
+    {t:"Zach Bryan American Heartbreak Black T-Shirt 2024",o:"140.00",n:"79.99",d:"43"},
+    {t:"Zach Bryan American Heartbreak Casual Hoodie",o:"150.00",n:"99.99",d:"33"},
+    {t:"Zach Bryan American Heartbreak Grey T-Shirt",o:"140.00",n:"79.99",d:"43"},
+  ],
+  hats:[
+    {t:"Zach Bryan Merch Adjustable Baseball Cap",o:"115.00",n:"59.99",d:"48"},
+    {t:"Zach Bryan Merch Bar Scene Black and Khaki Hat",o:"115.00",n:"59.99",d:"48"},
+    {t:"Zach Bryan Merch Bar Scene Red and White Hat",o:"115.00",n:"59.99",d:"48"},
+    {t:"Zach Bryan Merch Baseball Denim Retro Cap",o:"115.00",n:"59.99",d:"48"},
+    {t:"Zach Bryan Merch Big House Hat",o:"115.00",n:"59.99",d:"48"},
+    {t:"Zach Bryan Merch Bull Tour Black Hat",o:"115.00",n:"59.99",d:"48"},
+    {t:"Zach Bryan Merch Bullhead Mesh Trucker Cap",o:"115.00",n:"59.99",d:"48"},
+    {t:"Zach Bryan Merch Childers Bryan Cap",o:"115.00",n:"59.99",d:"48"},
+    {t:"Zach Bryan Merch Country Music Cap",o:"115.00",n:"59.99",d:"48"},
+    {t:"Zach Bryan Merch Eagles Hat",o:"115.00",n:"59.99",d:"48"},
+  ],
+  trending:[
+    {t:"Zach Bryan All Songs Word Cloud Bull Skull Grey Sweatshirt",o:"166.00",n:"75.00",d:"55"},
+    {t:"Zach Bryan American Black Tee with Lightning Guitar Graphic",o:"140.00",n:"79.99",d:"43"},
+    {t:"Zach Bryan American Heartbreak Beach Vibes Only Grey Hoodie",o:"150.00",n:"99.99",d:"33"},
+    {t:"Zach Bryan American Heartbreak Beach Vibes Only White Hoodie",o:"150.00",n:"99.99",d:"33"},
+    {t:"Zach Bryan American Heartbreak Black Casual Hoodie",o:"150.00",n:"99.99",d:"33"},
+    {t:"Zach Bryan American Heartbreak Black Hoodie",o:"150.00",n:"99.99",d:"33"},
+    {t:"Zach Bryan American Heartbreak Long Sleeve Sweatshirt White",o:"180.00",n:"89.99",d:"50"},
+    {t:"Zach Bryan American Heartbreak Pink Hoodie",o:"150.00",n:"99.99",d:"33"},
+    {t:"Zach Bryan American Heartbreak Black Pullover Hoodie",o:"150.00",n:"99.99",d:"33"},
+    {t:"Zach Bryan American Heartbreak Casual Hoodie",o:"150.00",n:"99.99",d:"33"},
+  ],
+  newarrivals:[
+    {t:"Zach Bryan All Songs Word Cloud Bull Skull Grey Sweatshirt",o:"166.00",n:"75.00",d:"55"},
+    {t:"Zach Bryan American Black Tee with Lightning Guitar Graphic",o:"140.00",n:"79.99",d:"43"},
+    {t:"Zach Bryan American Heartbreak Beach Vibes Only Grey Hoodie",o:"150.00",n:"99.99",d:"33"},
+    {t:"Zach Bryan American Heartbreak Beach Vibes Only White Hoodie",o:"150.00",n:"99.99",d:"33"},
+    {t:"Zach Bryan American Heartbreak Black Casual Hoodie",o:"150.00",n:"99.99",d:"33"},
+    {t:"Zach Bryan American Heartbreak Black Hoodie",o:"150.00",n:"99.99",d:"33"},
+    {t:"Zach Bryan American Heartbreak Black Pullover Hoodie",o:"150.00",n:"99.99",d:"33"},
+    {t:"Zach Bryan American Heartbreak Black T-Shirt 2024",o:"140.00",n:"79.99",d:"43"},
+    {t:"Zach Bryan American Heartbreak Casual Hoodie",o:"150.00",n:"99.99",d:"33"},
+    {t:"Zach Bryan American Heartbreak Grey T-Shirt",o:"140.00",n:"79.99",d:"43"},
+  ],
+};
+
+function card(p){
+  const img = p.img
+    ? `<img src="${p.img}" alt="${p.t}" style="width:100%;aspect-ratio:1/1;object-fit:cover">`
+    : `<div class="ph">Product image</div>`;
+  return `<article class="card">
+    <div style="position:relative">${p.d?`<span class="badge">-${p.d}%</span>`:''}${img}</div>
+    <div class="body">
+      <h4>${p.t}</h4>
+      <div class="prices"><span class="old">$${p.o}</span><span class="new">$${p.n}</span></div>
+      <a class="opt" href="#">Select options</a>
+    </div>
+  </article>`;
+}
+document.querySelectorAll('[data-list]').forEach(el=>{
+  const list = DATA[el.dataset.list] || [];
+  el.innerHTML = list.map(card).join('');
+});
+</script>
+</body>
+</html>
